@@ -1,22 +1,31 @@
-### Hi there 👋
-### Welcome to My GitHub Profile! 🚀
-Hey there! Welcome to my GitHub profile. I'm a student in Computer Engineering at UNSTPB in Romania. I love exploring new technologies and learning about different domains within computer science, including cybersecurity, networking, data science and machine learning.
+## Răzvan Rădulescu
 
-### About Me
-- 💻 I'm deeply passionate about math and the use of math in computer science.
-- 🌐 I specialize in web development, having experience of over 3 years creating various platforms from scratch.
-- 🎮 I also like the game development and the 3D field withing computer science.
-- 🔒 I'm eager to explore the world of cybersecurity and enhance my skills in keeping digital systems secure.
-- 🌱 I'm always learning and expanding my knowledge base.
+First-year Computer Engineering student at POLITEHNICA Bucharest (UNSTPB), Faculty of Engineering in Foreign Languages. Mostly into machine learning, but I also spend time on cybersecurity, networking and running my own servers.
 
-### What I'm working on (last updated: 27/01/2026)
-I currently prioritize studying for University and doing other CS related courses. My side projects are:
-- 🤖 Various Platform Ideas involving the use of AI
-- 🍀 Hackathon Participation Projects
+Email: proxy.razvan@gmail.com · [LinkedIn](https://www.linkedin.com/in/r%C4%83zvan-alexandru-r%C4%83dulescu-605b2a284/)
 
-### Get in Touch
-I'm always open to collaboration and learning opportunities. If you have any questions, suggestions, or just want to say hi, feel free to reach out:
+### What I'm working on
 
-- 📧 Email: proxy.razvan@gmail.com
-- 💬 Instagram: @razva._.n
-- 🐦 Linkedin: https://www.linkedin.com/in/razvan-radulescu-605b2a284/
+**[VortexML](https://vortexml.ro)** ([code](https://github.com/Scientific-Communication-Session/vortexml)): a browser app for training neural networks on tabular data without writing code. You upload a table, an LLM helps pick an architecture and hyperparameters, and you watch it train. I built it with a colleague for the 2026 Scientific Student Session at POLITEHNICA, where it won first prize. React + TypeScript on the front end, Flask + PyTorch + PostgreSQL behind it.
+
+**[AlgoMate](https://algomate.ro)**: I tutor high-school students for the Romanian Baccalaureate (Maths and C/C++) and put the material online for free:
+- [laborator.algomate.ro](https://laborator.algomate.ro) generates maths exercises and mock exams, with hints and checked answers
+- [python.algomate.ro](https://python.algomate.ro) is a Python editor that runs in the browser, so students don't have to install anything
+- the main site has 9 study guides I wrote, about 600 pages in total
+
+All of it runs on a server at my home: Proxmox, with the sites in an Ubuntu VM.
+
+### Older projects
+
+GlobeTales (travel app, React + Django), SafetyBuddy (Spring Boot microservices for a pedestrian safety app), and two seasons of Java robot code for my FIRST Tech Challenge team, Team Undefined.
+
+### Competitions
+
+- Cloudflight Coding Contest 2026, Data Science / AI: 6th worldwide, 2nd on-site
+- Scientific Student Session 2026, POLITEHNICA Bucharest: 1st prize (VortexML)
+- Innovation and Digital Creation Olympiad 2025, national stage: bronze medal
+- Cybersecurity Olympiad 2025, district stage: 1st place
+
+### Tools I use
+
+C, C++, Python, Java, JavaScript/TypeScript · React, Django, Flask, Spring Boot, PyTorch · PostgreSQL, Linux, Proxmox, Git · Blender for 3D
