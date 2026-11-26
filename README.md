@@ -1,6 +1,6 @@
 ## Răzvan Rădulescu
 
-First-year Computer Engineering student at POLITEHNICA Bucharest (UNSTPB), Faculty of Engineering in Foreign Languages. Mostly into machine learning, but I also spend time on cybersecurity, networking and running my own servers.
+First-year Computer Engineering student at POLITEHNICA Bucharest (UNSTPB), Faculty of Engineering in Foreign Languages. Mostly into software engineering and software architecture, but I also spend time on cybersecurity, networking, machine learning and devops.
 
 Email: proxy.razvan@gmail.com · [LinkedIn](https://www.linkedin.com/in/r%C4%83zvan-alexandru-r%C4%83dulescu-605b2a284/)
 
