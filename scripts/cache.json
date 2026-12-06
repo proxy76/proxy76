@@ -1,0 +1,63 @@
+{
+  "github": {
+    "created": "2021-01-18T11:27:36Z",
+    "followers": 3,
+    "repos": 16,
+    "stars": 0,
+    "contribs": 88,
+    "recent": [
+      {
+        "name": "physics2-lab-multitool",
+        "desc": "Physics 2 lab companion PWA (Experiments 5, 6, 7, 3, 4): high-precision engine, run guides, answer key",
+        "url": "https://github.com/proxy76/physics2-lab-multitool",
+        "pushed": "2026-11-23T16:16:19Z"
+      },
+      {
+        "name": "cognia",
+        "desc": "",
+        "url": "https://github.com/proxy76/cognia",
+        "pushed": "2026-04-05T07:33:08Z"
+      },
+      {
+        "name": "physics-lab2",
+        "desc": "",
+        "url": "https://github.com/proxy76/physics-lab2",
+        "pushed": "2026-03-25T11:39:38Z"
+      },
+      {
+        "name": "ml-racing-cars",
+        "desc": "",
+        "url": "https://github.com/proxy76/ml-racing-cars",
+        "pushed": "2026-03-12T16:40:56Z"
+      },
+      {
+        "name": "distributed-cron-manager-bash",
+        "desc": "Operating System Project (Year 1 Semester 1 - CompE)",
+        "url": "https://github.com/proxy76/distributed-cron-manager-bash",
+        "pushed": "2026-01-27T18:02:28Z"
+      }
+    ]
+  },
+  "posts": [
+    {
+      "title": "Cum se calculează media la BAC 2027: nota minimă, media 6 și regulile noi de corectare",
+      "url": "https://algomate.ro/blog/cum-se-calculeaza-media-la-bac-2027",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Simulare BAC și Evaluare Națională 2027: date, ce contează și cum o folosești",
+      "url": "https://algomate.ro/blog/simulare-bac-evaluare-nationala-2027",
+      "date": "2026-11-25"
+    },
+    {
+      "title": "Model Evaluare Națională 2027 Matematică, rezolvat: toate cele 18 cerințe",
+      "url": "https://algomate.ro/blog/model-evaluare-nationala-2027-matematica-rezolvat",
+      "date": "2026-11-18"
+    },
+    {
+      "title": "Model subiect BAC 2027 Informatică C++ (mate-info), rezolvat integral, cu barem",
+      "url": "https://algomate.ro/blog/model-subiect-bac-2027-informatica-cpp-rezolvat",
+      "date": "2026-11-11"
+    }
+  ]
+}
