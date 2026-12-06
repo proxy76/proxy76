@@ -1,158 +1,200 @@
 #!/usr/bin/env python3
-"""Builds assets/header.svg: a technical-drawing style banner set in Barlow Condensed.
+"""Builds assets/header.svg: name card over an animated starfield.
 
-The font (SIL Open Font License, google/fonts) is downloaded, subset to Latin +
-Romanian letters and embedded as WOFF2, so the header looks the same for everyone.
+The starfield follows algomate.ro (light grey and orange stars, faint 60px grid).
+GitHub renders README images without JavaScript or pointer events, so instead of
+reacting to the cursor the stars twinkle and a shooting star crosses now and then.
+
+One font family, downloaded from google/fonts (SIL Open Font License), subset to
+Latin + Romanian letters and embedded as WOFF2 so it looks the same for everyone.
 
     pip install fonttools brotli
-    python scripts/header.py
+    python scripts/header.py              # writes assets/header.svg
+    python scripts/header.py --font barlow --out preview.svg
 """
-import base64, io, tempfile, urllib.request
+
+from __future__ import annotations
+
+import argparse
+import base64
+import io
+import random
+import tempfile
+import urllib.request
 from pathlib import Path
-from fontTools.ttLib import TTFont
+
 from fontTools import subset
+from fontTools.ttLib import TTFont
+from fontTools.varLib import instancer
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "assets" / "header.svg"
-FONTS = Path(tempfile.gettempdir()) / "proxy76-header-fonts"
-FONT_URL = "https://github.com/google/fonts/raw/main/ofl/barlowcondensed/{}"
+CACHE = Path(tempfile.gettempdir()) / "proxy76-header-fonts"
+CHARS = "".join(chr(c) for c in range(0x20, 0x7F)) + "ĂăÂâÎîȘșȚț·—–/→•…’"
 
-CHARS = "".join(chr(c) for c in range(0x20, 0x7F)) + "ĂăÂâÎîȘșȚțŞşŢţ·—–/→•…’"
+# family -> (css name, fallback stack, {weight: google/fonts path})
+FONTS = {
+    "jetbrains": ("JetBrains Mono", "Consolas, monospace",
+                  {400: "jetbrainsmono/JetBrainsMono[wght].ttf", 800: "jetbrainsmono/JetBrainsMono[wght].ttf"}),
+    "barlow": ("Barlow Condensed", "'Arial Narrow', sans-serif",
+               {400: "barlowcondensed/BarlowCondensed-Medium.ttf", 800: "barlowcondensed/BarlowCondensed-Bold.ttf"}),
+}
 
-
-def font_file(name: str) -> Path:
-    FONTS.mkdir(exist_ok=True)
-    path = FONTS / name
-    if not path.exists():
-        path.write_bytes(urllib.request.urlopen(FONT_URL.format(name), timeout=30).read())
-    return path
-
-def embed(ttf: str, family: str, weight: int) -> tuple[str, TTFont]:
-    font = TTFont(font_file(ttf))
-    opts = subset.Options(); opts.flavor = "woff2"; opts.layout_features = ["kern", "liga"]
-    sub = subset.Subsetter(opts); sub.populate(text=CHARS); sub.subset(font)
-    buf = io.BytesIO(); font.save(buf)
-    b64 = base64.b64encode(buf.getvalue()).decode()
-    css = f"@font-face{{font-family:'{family}';font-weight:{weight};src:url(data:font/woff2;base64,{b64}) format('woff2');}}"
-    return css, TTFont(font_file(ttf))
+W, H = 1200, 340
+BG = "#0B0D12"
+EMBER = ("#FF4D1F", "#FF8A3D", "#FFC24B")
+STAR_GREY, STAR_ORANGE = "#E6E6E6", "#E8734A"   # the two star colours used on algomate.ro
 
 
-def width(font: TTFont, text: str, size: float, tracking: float = 0) -> float:
-    cmap = font.getBestCmap(); hmtx = font["hmtx"]; upm = font["head"].unitsPerEm
-    return sum(hmtx[cmap[ord(ch)]][0] for ch in text) * size / upm + tracking * len(text)
+def load_font(path: str, weight: int) -> TTFont:
+    CACHE.mkdir(exist_ok=True)
+    local = CACHE / path.replace("/", "_")
+    if not local.exists():
+        url = "https://github.com/google/fonts/raw/main/ofl/" + path.replace("[", "%5B").replace("]", "%5D")
+        local.write_bytes(urllib.request.urlopen(url, timeout=30).read())
+    font = TTFont(local)
+    if "fvar" in font:
+        font = instancer.instantiateVariableFont(font, {"wght": weight})
+    return font
 
 
-def blueprint() -> str:
-    css_m, f_m = embed("BarlowCondensed-Medium.ttf", "Barlow Condensed", 500)
-    css_b, f_b = embed("BarlowCondensed-SemiBold.ttf", "Barlow Condensed", 600)
+def embed(font: TTFont, family: str, weight: int) -> str:
+    font = TTFont(io.BytesIO(_save(font)))          # work on a copy, keep metrics font intact
+    opts = subset.Options()
+    opts.flavor = "woff2"
+    opts.layout_features = ["kern", "liga"]
+    sub = subset.Subsetter(opts)
+    sub.populate(text=CHARS)
+    sub.subset(font)
+    b64 = base64.b64encode(_save(font)).decode()
+    return f"@font-face{{font-family:'{family}';font-weight:{weight};src:url(data:font/woff2;base64,{b64}) format('woff2');}}"
 
-    W, H, M = 1200, 340, 24              # canvas, frame margin
-    INK, DIM, EMBER, PAPER = "#E6E8EE", "#8B93A1", "#FF6A2B", "#F2EEE6"
+
+def _save(font: TTFont) -> bytes:
+    buf = io.BytesIO()
+    font.save(buf)
+    return buf.getvalue()
+
+
+def text_width(font: TTFont, text: str, size: float, tracking: float = 0) -> float:
+    cmap, hmtx, upm = font.getBestCmap(), font["hmtx"], font["head"].unitsPerEm
+    return sum(hmtx[cmap[ord(c)]][0] for c in text) * size / upm + tracking * len(text)
+
+
+def starfield(seed: int = 76, count: int = 170) -> str:
+    """Stars placed like algomate.ro: radius 1-2.4px, alpha 0.4-0.85, 22% orange."""
+    rng = random.Random(seed)
+    text_box = (60, 70, 720, 305)                   # keep the text area calmer
+    stars = []
+    for _ in range(count):
+        x, y = rng.uniform(8, W - 8), rng.uniform(8, H - 8)
+        r = rng.uniform(1.0, 2.4)
+        alpha = rng.uniform(0.4, 0.85)
+        if text_box[0] < x < text_box[2] and text_box[1] < y < text_box[3]:
+            if rng.random() < 0.55:
+                continue
+            r, alpha = r * 0.8, alpha * 0.6
+        color = STAR_ORANGE if rng.random() < 0.22 else STAR_GREY
+        cls = f"tw{rng.randint(1, 5)}"
+        delay = rng.uniform(0, 8)
+        stars.append(
+            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.2f}" fill="{color}" fill-opacity="{alpha:.2f}" '
+            f'class="{cls}" style="animation-delay:-{delay:.1f}s"/>'
+        )
+    return "\n    ".join(stars)
+
+
+def build(family_key: str) -> str:
+    family, fallback, weights = FONTS[family_key]
+    regular, bold = load_font(weights[400], 400), load_font(weights[800], 800)
+    css_fonts = embed(regular, family, 400) + embed(bold, family, 800)
+
     x0 = 72
-    name, name_size, name_track = "RĂZVAN RĂDULESCU", 92, 1.5
-    name_w = width(f_b, name, name_size, name_track) - name_track
+    prompt, cmd = "proxy76@pve-01:~$ ", "whoami"
+    prompt_size = 18
+    cursor_x = x0 + text_width(regular, prompt + cmd, prompt_size) + 6
 
-    p = []
-    # drafting grid, clipped to the frame
-    p.append(f'<g clip-path="url(#frame)">')
-    for x in range(M, W - M + 1, 20):
-        major = (x - M) % 100 == 0
-        p.append(f'<line x1="{x}" y1="{M}" x2="{x}" y2="{H-M}" stroke="{INK}" stroke-opacity="{0.07 if major else 0.03}"/>')
-    for y in range(M, H - M + 1, 20):
-        major = (y - M) % 100 == 0
-        p.append(f'<line x1="{M}" y1="{y}" x2="{W-M}" y2="{y}" stroke="{INK}" stroke-opacity="{0.07 if major else 0.03}"/>')
-    p.append("</g>")
-    p.append(f'<rect x="{M}" y="{M}" width="{W-2*M}" height="{H-2*M}" fill="none" stroke="{INK}" stroke-opacity="0.22"/>')
+    name = "Răzvan Rădulescu"
+    name_size = 64 if family_key == "jetbrains" else 84
+    name_track = -2 if family_key == "jetbrains" else 0.5
+    name_w = text_width(bold, name, name_size, name_track)
 
-    # ruler ticks along the top and left edges of the frame
-    for i, x in enumerate(range(M, W - M + 1, 20)):
-        long = (x - M) % 100 == 0
-        p.append(f'<line x1="{x}" y1="{M}" x2="{x}" y2="{M + (9 if long else 4)}" stroke="{INK}" stroke-opacity="0.35"/>')
-        if long and 0 < x - M < W - 2 * M:
-            p.append(f'<text x="{x + 4}" y="{M + 14}" class="t" font-size="10" fill="{DIM}" fill-opacity="0.7">{(x - M) // 100}</text>')
-    for y in range(M, H - M + 1, 20):
-        long = (y - M) % 100 == 0
-        p.append(f'<line x1="{M}" y1="{y}" x2="{M + (9 if long else 4)}" y2="{y}" stroke="{INK}" stroke-opacity="0.35"/>')
-    # registration marks in the outer margin
-    for cx, cy in [(M, M), (W - M, M), (M, H - M), (W - M, H - M)]:
-        sx = -1 if cx == M else 1; sy = -1 if cy == M else 1
-        p.append(f'<path d="M{cx + sx*6} {cy} h{sx*10} M{cx} {cy + sy*6} v{sy*10}" stroke="{INK}" stroke-opacity="0.4"/>')
+    tagline = "software architecture · self-hosting · ML · teaching"
+    sub = "Computer Engineering · POLITEHNICA Bucharest"
+    sub_size = 23 if family_key == "jetbrains" else 30
+    tag_size = 16 if family_key == "jetbrains" else 21
 
-    # identity
-    p.append(f'<text x="{x0}" y="86" class="t" font-weight="500" font-size="14" letter-spacing="3.2" fill="{EMBER}">SHEET 01 — PROFILE</text>')
-    p.append(f'<text x="{x0 - 3}" y="170" class="t" font-weight="600" font-size="{name_size}" letter-spacing="{name_track}" fill="{PAPER}">{name}</text>')
-    # dimension line spanning the name
-    dy = 194
-    p.append(f'<g stroke="{EMBER}" stroke-width="1.5">'
-             f'<line x1="{x0}" y1="{dy}" x2="{x0 + name_w}" y2="{dy}"/>'
-             f'<line x1="{x0}" y1="{dy - 7}" x2="{x0}" y2="{dy + 7}"/>'
-             f'<line x1="{x0 + name_w}" y1="{dy - 7}" x2="{x0 + name_w}" y2="{dy + 7}"/>'
-             f'<line x1="{x0 - 4}" y1="{dy + 4}" x2="{x0 + 4}" y2="{dy - 4}"/>'
-             f'<line x1="{x0 + name_w - 4}" y1="{dy + 4}" x2="{x0 + name_w + 4}" y2="{dy - 4}"/></g>')
-    p.append(f'<text x="{x0}" y="242" class="t" font-weight="500" font-size="28" fill="#C9CDD6">Computer Engineering · POLITEHNICA Bucharest</text>')
-    tag = "SOFTWARE ARCHITECTURE / SELF-HOSTING / MACHINE LEARNING / TEACHING"
-    p.append(f'<text x="{x0}" y="280" class="t" font-weight="500" font-size="15" letter-spacing="2.6" fill="{DIM}">{tag}</text>')
-    tag_end = x0 + width(f_m, tag, 15, 2.6)
-
-    # rack elevation with callouts
-    rx, ry, rw, uh = 840, 54, 132, 44
-    units = ["algomate.ro", "laborator", "python", "pve-01 · proxmox"]
-    rh = len(units) * uh + 16
-    p.append(f'<rect x="{rx}" y="{ry}" width="{rw}" height="{rh}" fill="#0B0D12" stroke="{INK}" stroke-opacity="0.6" stroke-width="1.25"/>')
-    p.append(f'<line x1="{rx + 10}" y1="{ry}" x2="{rx + 10}" y2="{ry + rh}" stroke="{INK}" stroke-opacity="0.25"/>')
-    p.append(f'<line x1="{rx + rw - 10}" y1="{ry}" x2="{rx + rw - 10}" y2="{ry + rh}" stroke="{INK}" stroke-opacity="0.25"/>')
-    for i, label in enumerate(units):
-        uy = ry + 8 + i * uh
-        p.append(f'<rect x="{rx + 16}" y="{uy + 4}" width="{rw - 32}" height="{uh - 8}" fill="none" stroke="{INK}" stroke-opacity="0.45"/>')
-        for b in range(3):
-            p.append(f'<rect x="{rx + 22 + b * 12}" y="{uy + 10}" width="8" height="{uh - 20}" fill="none" stroke="{INK}" stroke-opacity="0.35"/>')
-        for v in range(3):
-            p.append(f'<line x1="{rx + 62}" y1="{uy + 14 + v * 6}" x2="{rx + 86}" y2="{uy + 14 + v * 6}" stroke="{INK}" stroke-opacity="0.3"/>')
-        led_cls = ' class="led"' if i == len(units) - 1 else ""
-        p.append(f'<circle cx="{rx + rw - 24}" cy="{uy + uh / 2}" r="3" fill="{EMBER}"{led_cls}/>')
-        # leader line + label
-        ly = uy + uh / 2
-        p.append(f'<path d="M{rx + rw - 18} {ly} H{rx + rw + 34} L{rx + rw + 44} {ly - 10} H{rx + rw + 52}" fill="none" stroke="{INK}" stroke-opacity="0.45"/>')
-        p.append(f'<circle cx="{rx + rw - 18}" cy="{ly}" r="1.8" fill="{INK}" fill-opacity="0.7"/>')
-        p.append(f'<text x="{rx + rw + 58}" y="{ly - 5.5}" class="t" font-size="18" font-weight="500"><tspan fill="{EMBER}">0{i + 1}</tspan><tspan fill="#C9CDD6" dx="8">{label}</tspan></text>')
-    # vertical dimension for the rack
-    dx = rx - 22
-    p.append(f'<g stroke="{INK}" stroke-opacity="0.45"><line x1="{dx}" y1="{ry}" x2="{dx}" y2="{ry + rh}"/>'
-             f'<line x1="{dx - 6}" y1="{ry}" x2="{dx + 6}" y2="{ry}"/><line x1="{dx - 6}" y1="{ry + rh}" x2="{dx + 6}" y2="{ry + rh}"/></g>')
-    p.append(f'<text class="t" font-size="12" font-weight="500" fill="{DIM}" transform="translate({dx - 6} {ry + rh / 2}) rotate(-90)" text-anchor="middle">4U · HOME</text>')
-
-    # title block
-    cells = [("DRAWN", "R. RĂDULESCU"), ("HANDLE", "proxy76"), ("REV", "2026.12"), ("SHEET", "01 / 01")]
-    tb_y, tb_h = H - M - 44, 44
-    tb_x = max(tag_end + 40, 770)
-    cw = (W - M - tb_x) / len(cells)
-    p.append(f'<rect x="{tb_x}" y="{tb_y}" width="{W - M - tb_x}" height="{tb_h}" fill="#0B0D12" stroke="{INK}" stroke-opacity="0.35"/>')
-    for i, (k, v) in enumerate(cells):
-        cx = tb_x + i * cw
-        if i:
-            p.append(f'<line x1="{cx}" y1="{tb_y}" x2="{cx}" y2="{tb_y + tb_h}" stroke="{INK}" stroke-opacity="0.35"/>')
-        p.append(f'<text x="{cx + 10}" y="{tb_y + 15}" class="t" font-size="10" font-weight="500" letter-spacing="1.5" fill="{DIM}">{k}</text>')
-        p.append(f'<text x="{cx + 10}" y="{tb_y + 34}" class="t" font-size="16" font-weight="600" fill="{PAPER if i else EMBER}">{v}</text>')
-
-    body = "\n  ".join(p)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Răzvan Rădulescu — Computer Engineering at POLITEHNICA Bucharest">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Răzvan Rădulescu: Computer Engineering at POLITEHNICA Bucharest">
   <title>Răzvan Rădulescu</title>
   <defs>
-    <style>{css_m}{css_b}
-      .t {{ font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; }}
-      .led {{ animation: led 2.4s ease-in-out infinite; }}
-      @keyframes led {{ 50% {{ fill-opacity: 0.2; }} }}
+    <style>{css_fonts}
+      .f {{ font-family: '{family}', {fallback}; }}
+      .tw1 {{ animation: tw 3.2s ease-in-out infinite; }}
+      .tw2 {{ animation: tw 4.6s ease-in-out infinite; }}
+      .tw3 {{ animation: tw 5.9s ease-in-out infinite; }}
+      .tw4 {{ animation: tw 7.3s ease-in-out infinite; }}
+      .tw5 {{ animation: tw 9.1s ease-in-out infinite; }}
+      @keyframes tw {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
+      .shoot {{ animation: shoot 11s linear infinite; opacity: 0; }}
+      .shoot2 {{ animation-delay: -5.5s; animation-duration: 13s; }}
+      @keyframes shoot {{
+        0%, 86% {{ opacity: 0; transform: translate(0, 0); }}
+        87% {{ opacity: 1; }}
+        95% {{ opacity: 0; transform: translate(-260px, 120px); }}
+        100% {{ opacity: 0; transform: translate(-260px, 120px); }}
+      }}
+      .cursor {{ animation: blink 1.1s steps(1) infinite; }}
+      @keyframes blink {{ 50% {{ opacity: 0; }} }}
     </style>
-    <clipPath id="frame"><rect x="{M}" y="{M}" width="{W-2*M}" height="{H-2*M}"/></clipPath>
+    <radialGradient id="bg" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0" stop-color="#16181F"/><stop offset="1" stop-color="{BG}"/>
+    </radialGradient>
+    <radialGradient id="haze" cx="0.86" cy="0.1" r="0.55">
+      <stop offset="0" stop-color="{EMBER[1]}" stop-opacity="0.10"/><stop offset="1" stop-color="{EMBER[1]}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ember" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="{EMBER[0]}"/><stop offset="0.5" stop-color="{EMBER[1]}"/><stop offset="1" stop-color="{EMBER[2]}"/>
+    </linearGradient>
+    <linearGradient id="trail" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9"/><stop offset="0.25" stop-color="{STAR_ORANGE}" stop-opacity="0.6"/><stop offset="1" stop-color="{STAR_ORANGE}" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0H0V60" fill="none" stroke="#FFFFFF" stroke-opacity="0.025"/>
+    </pattern>
+    <clipPath id="card"><rect width="{W}" height="{H}" rx="20"/></clipPath>
   </defs>
-  <rect width="{W}" height="{H}" rx="20" fill="#0B0D12"/>
-  {body}
+
+  <g clip-path="url(#card)">
+    <rect width="{W}" height="{H}" fill="url(#bg)"/>
+    <rect width="{W}" height="{H}" fill="url(#haze)"/>
+    <rect width="{W}" height="{H}" fill="url(#grid)"/>
+
+    {starfield()}
+
+    <g class="shoot"><line x1="1080" y1="40" x2="1160" y2="3" stroke="url(#trail)" stroke-width="1.6" stroke-linecap="round" transform="rotate(0)"/></g>
+    <g class="shoot shoot2"><line x1="900" y1="20" x2="960" y2="-8" stroke="url(#trail)" stroke-width="1.3" stroke-linecap="round"/></g>
+
+    <text class="f" x="{x0}" y="104" font-size="{prompt_size}" fill="#8B93A1">{prompt}<tspan fill="#E6E8EE">{cmd}</tspan></text>
+    <rect class="cursor" x="{cursor_x:.1f}" y="89" width="10" height="19" fill="{EMBER[1]}"/>
+
+    <text class="f" x="{x0 - 3}" y="186" font-size="{name_size}" font-weight="800" letter-spacing="{name_track}" fill="#F5F3EE">{name}</text>
+    <rect x="{x0}" y="206" width="{min(132, name_w):.0f}" height="5" rx="2.5" fill="url(#ember)"/>
+
+    <text class="f" x="{x0}" y="252" font-size="{sub_size}" fill="#C9CDD6">{sub}</text>
+    <text class="f" x="{x0}" y="291" font-size="{tag_size}" fill="url(#ember)">{tagline}</text>
+  </g>
+  <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="19.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.08"/>
 </svg>
 """
 
 
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--font", choices=FONTS, default="jetbrains")
+    ap.add_argument("--out", type=Path, default=ROOT / "assets" / "header.svg")
+    args = ap.parse_args()
+    args.out.write_text(build(args.font), encoding="utf-8", newline="\n")
+    print(f"wrote {args.out} ({args.out.stat().st_size // 1024} KB)")
 
 
 if __name__ == "__main__":
-    OUT.write_text(blueprint(), encoding="utf-8", newline="\n")
-    print(f"wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size // 1024} KB)")
+    main()
