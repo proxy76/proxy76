@@ -2,15 +2,21 @@
   "github": {
     "created": "2021-01-18T11:27:36Z",
     "followers": 3,
-    "repos": 16,
+    "repos": 17,
     "stars": 0,
-    "contribs": 97,
+    "contribs": 119,
     "recent": [
       {
         "name": "physics2-lab-multitool",
         "desc": "Physics 2 lab companion PWA (Experiments 5, 6, 7, 3, 4): high-precision engine, run guides, answer key",
         "url": "https://github.com/proxy76/physics2-lab-multitool",
-        "pushed": "2026-11-23T16:16:19Z"
+        "pushed": "2026-12-07T23:22:12Z"
+      },
+      {
+        "name": "dip-test-prep",
+        "desc": "",
+        "url": "https://github.com/proxy76/dip-test-prep",
+        "pushed": "2026-12-07T22:40:55Z"
       },
       {
         "name": "cognia",
@@ -29,12 +35,6 @@
         "desc": "",
         "url": "https://github.com/proxy76/ml-racing-cars",
         "pushed": "2026-03-12T16:40:56Z"
-      },
-      {
-        "name": "distributed-cron-manager-bash",
-        "desc": "Operating System Project (Year 1 Semester 1 - CompE)",
-        "url": "https://github.com/proxy76/distributed-cron-manager-bash",
-        "pushed": "2026-01-27T18:02:28Z"
       }
     ]
   },
