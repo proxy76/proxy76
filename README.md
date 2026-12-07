@@ -12,7 +12,7 @@
 
 ### `~/about`
 
-First-year Computer Engineering student at **POLITEHNICA Bucharest (UNSTPB)**, Faculty of Engineering in Foreign Languages. I'm mostly into **software engineering and software architecture**, and I also spend time on cybersecurity, networking, machine learning and devops. Outside of class I teach: I tutor high-school students for the Romanian Baccalaureate and put the material online for free. All of it runs on a server in my home.
+Second-year Computer Engineering student at **POLITEHNICA Bucharest (UNSTPB)**, Faculty of Engineering in Foreign Languages. I'm mostly into **software engineering and software architecture**, and I also spend time on cybersecurity, networking, machine learning and devops. Outside of class I tutor high-school students for the Romanian Baccalaureate and put the material online for free. All of it runs on a server in my home.
 
 <p align="center">
   <img src="assets/neofetch.svg" width="100%" alt="Terminal-style card: Proxmox homelab status, languages, stack and GitHub numbers" />
@@ -22,7 +22,7 @@ First-year Computer Engineering student at **POLITEHNICA Bucharest (UNSTPB)**, F
 
 ### `~/infra`
 
-AlgoMate is self-hosted: Proxmox on a machine at home, with the sites in an Ubuntu VM. VortexML is a separate stack I built with a colleague. Here is how the pieces fit:
+AlgoMate is self-hosted: I use Proxmox on my machine at home. VortexML is a separate stack I built with a colleague. Here is how the pieces fit:
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {
