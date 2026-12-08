@@ -116,7 +116,7 @@ Free material for the Romanian Baccalaureate (Maths and C/C++), written for the 
 **Recently pushed**
 
 <!-- recent:start -->
-- [**physics2-lab-multitool**](https://github.com/proxy76/physics2-lab-multitool) · Physics 2 lab companion PWA (Experiments 5, 6, 7, 3, 4)… <sub>2026-12-07</sub>
+- [**physics2-lab-multitool**](https://github.com/proxy76/physics2-lab-multitool) · Physics 2 lab companion PWA (Experiments 5, 6, 7, 3, 4)… <sub>2026-12-08</sub>
 - [**dip-test-prep**](https://github.com/proxy76/dip-test-prep) <sub>2026-12-07</sub>
 - [**cognia**](https://github.com/proxy76/cognia) <sub>2026-04-05</sub>
 - [**physics-lab2**](https://github.com/proxy76/physics-lab2) <sub>2026-03-25</sub>
