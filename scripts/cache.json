@@ -2,10 +2,16 @@
   "github": {
     "created": "2021-01-18T11:27:36Z",
     "followers": 3,
-    "repos": 17,
+    "repos": 18,
     "stars": 0,
-    "contribs": 124,
+    "contribs": 127,
     "recent": [
+      {
+        "name": "penal-prep",
+        "desc": "",
+        "url": "https://github.com/proxy76/penal-prep",
+        "pushed": "2026-12-08T22:38:07Z"
+      },
       {
         "name": "physics2-lab-multitool",
         "desc": "Physics 2 lab companion PWA (Experiments 5, 6, 7, 3, 4): high-precision engine, run guides, answer key",
@@ -29,16 +35,15 @@
         "desc": "",
         "url": "https://github.com/proxy76/physics-lab2",
         "pushed": "2026-03-25T11:39:38Z"
-      },
-      {
-        "name": "ml-racing-cars",
-        "desc": "",
-        "url": "https://github.com/proxy76/ml-racing-cars",
-        "pushed": "2026-03-12T16:40:56Z"
       }
     ]
   },
   "posts": [
+    {
+      "title": "Subprograme la BAC informatică: cum iei toate cele 10 puncte de la Subiectul III.1",
+      "url": "https://algomate.ro/blog/subprograme-bac-informatica-subiectul-3",
+      "date": "2026-12-09"
+    },
     {
       "title": "Cum se calculează media la BAC 2027: nota minimă, media 6 și regulile noi de corectare",
       "url": "https://algomate.ro/blog/cum-se-calculeaza-media-la-bac-2027",
@@ -53,11 +58,6 @@
       "title": "Model Evaluare Națională 2027 Matematică, rezolvat: toate cele 18 cerințe",
       "url": "https://algomate.ro/blog/model-evaluare-nationala-2027-matematica-rezolvat",
       "date": "2026-11-18"
-    },
-    {
-      "title": "Model subiect BAC 2027 Informatică C++ (mate-info), rezolvat integral, cu barem",
-      "url": "https://algomate.ro/blog/model-subiect-bac-2027-informatica-cpp-rezolvat",
-      "date": "2026-11-11"
     }
   ]
 }

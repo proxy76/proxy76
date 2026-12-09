@@ -104,10 +104,10 @@ Free material for the Romanian Baccalaureate (Maths and C/C++), written for the 
 **Latest on the [AlgoMate blog](https://algomate.ro/blog)** <sub>(in Romanian)</sub>
 
 <!-- algomate:start -->
+- [Subprograme la BAC informatică: cum iei toate cele 10 puncte de la Subiectul III.1](https://algomate.ro/blog/subprograme-bac-informatica-subiectul-3) <sub>2026-12-09</sub>
 - [Cum se calculează media la BAC 2027: nota minimă, media 6 și regulile noi de corectare](https://algomate.ro/blog/cum-se-calculeaza-media-la-bac-2027) <sub>2026-12-02</sub>
 - [Simulare BAC și Evaluare Națională 2027: date, ce contează și cum o folosești](https://algomate.ro/blog/simulare-bac-evaluare-nationala-2027) <sub>2026-11-25</sub>
 - [Model Evaluare Națională 2027 Matematică, rezolvat: toate cele 18 cerințe](https://algomate.ro/blog/model-evaluare-nationala-2027-matematica-rezolvat) <sub>2026-11-18</sub>
-- [Model subiect BAC 2027 Informatică C++ (mate-info), rezolvat integral, cu barem](https://algomate.ro/blog/model-subiect-bac-2027-informatica-cpp-rezolvat) <sub>2026-11-11</sub>
 <!-- algomate:end -->
 
 </td>
@@ -116,10 +116,10 @@ Free material for the Romanian Baccalaureate (Maths and C/C++), written for the 
 **Recently pushed**
 
 <!-- recent:start -->
+- [**penal-prep**](https://github.com/proxy76/penal-prep) <sub>2026-12-08</sub>
 - [**physics2-lab-multitool**](https://github.com/proxy76/physics2-lab-multitool) · Physics 2 lab companion PWA (Experiments 5, 6, 7, 3, 4)… <sub>2026-12-08</sub>
 - [**dip-test-prep**](https://github.com/proxy76/dip-test-prep) <sub>2026-12-07</sub>
 - [**cognia**](https://github.com/proxy76/cognia) <sub>2026-04-05</sub>
-- [**physics-lab2**](https://github.com/proxy76/physics-lab2) <sub>2026-03-25</sub>
 <!-- recent:end -->
 
 </td>
