@@ -3,11 +3,11 @@
 </p>
 
 <p align="center">
-  <a href="https://algomate.ro"><img src="https://img.shields.io/badge/AlgoMate-creator_%26_tutor-FF4D1F?style=for-the-badge&labelColor=0B0D12" alt="AlgoMate: creator and tutor" /></a>
-  <a href="https://vortexml.ro"><img src="https://img.shields.io/badge/VortexML-1st_prize_·_SSS_2026-FF6A2B?style=for-the-badge&labelColor=0B0D12" alt="VortexML: 1st prize at SSS 2026" /></a>
+  <a href="https://algomate.ro"><img src="assets/badge-algomate.svg" height="28" alt="AlgoMate: creator and tutor" /></a>
+  <a href="https://vortexml.ro"><img src="assets/badge-vortexml.svg" height="28" alt="VortexML: 1st prize at SSS 2026" /></a>
   <br/>
-  <img src="https://img.shields.io/badge/HackITAll_2026-SAP_round_winner-FFA640?style=for-the-badge&labelColor=0B0D12" alt="HackITAll 2026: SAP round winner, 1st place" />
-  <img src="https://img.shields.io/badge/Cloudflight_2026-6th_worldwide-FFC24B?style=for-the-badge&labelColor=0B0D12" alt="Cloudflight Coding Contest 2026: 6th worldwide" />
+  <img src="assets/badge-hackitall.svg" height="28" alt="HackITAll 2026: SAP round winner, 1st place" />
+  <img src="assets/badge-cloudflight.svg" height="28" alt="Cloudflight Coding Contest 2026: 6th worldwide" />
 </p>
 
 ### `~/about`
