@@ -2,10 +2,22 @@
   "github": {
     "created": "2021-01-18T11:27:36Z",
     "followers": 3,
-    "repos": 18,
+    "repos": 20,
     "stars": 0,
-    "contribs": 127,
+    "contribs": 135,
     "recent": [
+      {
+        "name": "microecon-app",
+        "desc": "MicroPrep: microeconomics test trainer (patterns, mock tests, seminar questions, mistake review)",
+        "url": "https://github.com/proxy76/microecon-app",
+        "pushed": "2026-12-09T18:17:09Z"
+      },
+      {
+        "name": "java-oop-prep",
+        "desc": "",
+        "url": "https://github.com/proxy76/java-oop-prep",
+        "pushed": "2026-12-09T18:10:36Z"
+      },
       {
         "name": "penal-prep",
         "desc": "",
@@ -23,18 +35,6 @@
         "desc": "",
         "url": "https://github.com/proxy76/dip-test-prep",
         "pushed": "2026-12-07T22:40:55Z"
-      },
-      {
-        "name": "cognia",
-        "desc": "",
-        "url": "https://github.com/proxy76/cognia",
-        "pushed": "2026-04-05T07:33:08Z"
-      },
-      {
-        "name": "physics-lab2",
-        "desc": "",
-        "url": "https://github.com/proxy76/physics-lab2",
-        "pushed": "2026-03-25T11:39:38Z"
       }
     ]
   },
