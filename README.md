@@ -116,7 +116,7 @@ Free material for the Romanian Baccalaureate (Maths and C/C++), written for the 
 **Recently pushed**
 
 <!-- recent:start -->
-- [**microecon-app**](https://github.com/proxy76/microecon-app) · MicroPrep: microeconomics test trainer (patterns, mock… <sub>2026-12-09</sub>
+- [**microecon-app**](https://github.com/proxy76/microecon-app) · MicroPrep: microeconomics test trainer (patterns, mock… <sub>2026-12-13</sub>
 - [**java-oop-prep**](https://github.com/proxy76/java-oop-prep) <sub>2026-12-09</sub>
 - [**penal-prep**](https://github.com/proxy76/penal-prep) <sub>2026-12-08</sub>
 - [**physics2-lab-multitool**](https://github.com/proxy76/physics2-lab-multitool) · Physics 2 lab companion PWA (Experiments 5, 6, 7, 3, 4)… <sub>2026-12-08</sub>
