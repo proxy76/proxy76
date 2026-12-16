@@ -104,10 +104,10 @@ Free material for the Romanian Baccalaureate (Maths and C/C++), written for the 
 **Latest on the [AlgoMate blog](https://algomate.ro/blog)** <sub>(in Romanian)</sub>
 
 <!-- algomate:start -->
+- [Legi de compoziție la BAC M1: forma canonică rezolvă jumătate din Subiectul II.2](https://algomate.ro/blog/legi-de-compozitie-bac-m1) <sub>2026-12-16</sub>
 - [Subprograme la BAC informatică: cum iei toate cele 10 puncte de la Subiectul III.1](https://algomate.ro/blog/subprograme-bac-informatica-subiectul-3) <sub>2026-12-09</sub>
 - [Cum se calculează media la BAC 2027: nota minimă, media 6 și regulile noi de corectare](https://algomate.ro/blog/cum-se-calculeaza-media-la-bac-2027) <sub>2026-12-02</sub>
 - [Simulare BAC și Evaluare Națională 2027: date, ce contează și cum o folosești](https://algomate.ro/blog/simulare-bac-evaluare-nationala-2027) <sub>2026-11-25</sub>
-- [Model Evaluare Națională 2027 Matematică, rezolvat: toate cele 18 cerințe](https://algomate.ro/blog/model-evaluare-nationala-2027-matematica-rezolvat) <sub>2026-11-18</sub>
 <!-- algomate:end -->
 
 </td>

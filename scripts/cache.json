@@ -4,7 +4,7 @@
     "followers": 3,
     "repos": 20,
     "stars": 0,
-    "contribs": 210,
+    "contribs": 211,
     "recent": [
       {
         "name": "microecon-app",
@@ -40,6 +40,11 @@
   },
   "posts": [
     {
+      "title": "Legi de compoziție la BAC M1: forma canonică rezolvă jumătate din Subiectul II.2",
+      "url": "https://algomate.ro/blog/legi-de-compozitie-bac-m1",
+      "date": "2026-12-16"
+    },
+    {
       "title": "Subprograme la BAC informatică: cum iei toate cele 10 puncte de la Subiectul III.1",
       "url": "https://algomate.ro/blog/subprograme-bac-informatica-subiectul-3",
       "date": "2026-12-09"
@@ -53,11 +58,6 @@
       "title": "Simulare BAC și Evaluare Națională 2027: date, ce contează și cum o folosești",
       "url": "https://algomate.ro/blog/simulare-bac-evaluare-nationala-2027",
       "date": "2026-11-25"
-    },
-    {
-      "title": "Model Evaluare Națională 2027 Matematică, rezolvat: toate cele 18 cerințe",
-      "url": "https://algomate.ro/blog/model-evaluare-nationala-2027-matematica-rezolvat",
-      "date": "2026-11-18"
     }
   ]
 }
