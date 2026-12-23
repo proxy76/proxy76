@@ -4,7 +4,7 @@
     "followers": 3,
     "repos": 20,
     "stars": 0,
-    "contribs": 238,
+    "contribs": 239,
     "recent": [
       {
         "name": "microecon-app",
@@ -40,6 +40,11 @@
   },
   "posts": [
     {
+      "title": "Plan de pregătire pentru BAC 2027, din vacanța de iarnă până în iunie: 25 de săptămâni",
+      "url": "https://algomate.ro/blog/plan-pregatire-bac-2027-vacanta-de-iarna",
+      "date": "2026-12-23"
+    },
+    {
       "title": "Legi de compoziție la BAC M1: forma canonică rezolvă jumătate din Subiectul II.2",
       "url": "https://algomate.ro/blog/legi-de-compozitie-bac-m1",
       "date": "2026-12-16"
@@ -53,11 +58,6 @@
       "title": "Cum se calculează media la BAC 2027: nota minimă, media 6 și regulile noi de corectare",
       "url": "https://algomate.ro/blog/cum-se-calculeaza-media-la-bac-2027",
       "date": "2026-12-02"
-    },
-    {
-      "title": "Simulare BAC și Evaluare Națională 2027: date, ce contează și cum o folosești",
-      "url": "https://algomate.ro/blog/simulare-bac-evaluare-nationala-2027",
-      "date": "2026-11-25"
     }
   ]
 }
