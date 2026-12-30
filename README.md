@@ -104,10 +104,10 @@ Free material for the Romanian Baccalaureate (Maths and C/C++), written for the 
 **Latest on the [AlgoMate blog](https://algomate.ro/blog)** <sub>(in Romanian)</sub>
 
 <!-- algomate:start -->
+- [Șiruri de caractere la BAC informatică: cinci cerințe tipice, rezolvate în C++](https://algomate.ro/blog/siruri-de-caractere-bac-informatica) <sub>2026-12-30</sub>
 - [Plan de pregătire pentru BAC 2027, din vacanța de iarnă până în iunie: 25 de săptămâni](https://algomate.ro/blog/plan-pregatire-bac-2027-vacanta-de-iarna) <sub>2026-12-23</sub>
 - [Legi de compoziție la BAC M1: forma canonică rezolvă jumătate din Subiectul II.2](https://algomate.ro/blog/legi-de-compozitie-bac-m1) <sub>2026-12-16</sub>
 - [Subprograme la BAC informatică: cum iei toate cele 10 puncte de la Subiectul III.1](https://algomate.ro/blog/subprograme-bac-informatica-subiectul-3) <sub>2026-12-09</sub>
-- [Cum se calculează media la BAC 2027: nota minimă, media 6 și regulile noi de corectare](https://algomate.ro/blog/cum-se-calculeaza-media-la-bac-2027) <sub>2026-12-02</sub>
 <!-- algomate:end -->
 
 </td>

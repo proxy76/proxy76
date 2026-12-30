@@ -4,7 +4,7 @@
     "followers": 3,
     "repos": 20,
     "stars": 0,
-    "contribs": 263,
+    "contribs": 264,
     "recent": [
       {
         "name": "microecon-app",
@@ -40,6 +40,11 @@
   },
   "posts": [
     {
+      "title": "Șiruri de caractere la BAC informatică: cinci cerințe tipice, rezolvate în C++",
+      "url": "https://algomate.ro/blog/siruri-de-caractere-bac-informatica",
+      "date": "2026-12-30"
+    },
+    {
       "title": "Plan de pregătire pentru BAC 2027, din vacanța de iarnă până în iunie: 25 de săptămâni",
       "url": "https://algomate.ro/blog/plan-pregatire-bac-2027-vacanta-de-iarna",
       "date": "2026-12-23"
@@ -53,11 +58,6 @@
       "title": "Subprograme la BAC informatică: cum iei toate cele 10 puncte de la Subiectul III.1",
       "url": "https://algomate.ro/blog/subprograme-bac-informatica-subiectul-3",
       "date": "2026-12-09"
-    },
-    {
-      "title": "Cum se calculează media la BAC 2027: nota minimă, media 6 și regulile noi de corectare",
-      "url": "https://algomate.ro/blog/cum-se-calculeaza-media-la-bac-2027",
-      "date": "2026-12-02"
     }
   ]
 }
